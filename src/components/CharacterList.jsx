@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import { FaEdit, FaTrash } from 'react-icons/fa';
 
-function CharacterList({ personajes, onDeleteCharacter, onEditCharacter }) {
+function CharacterList({ onEditCharacter }) {
+  const [personajes, setPersonajes] = useState([]);
+
   const imagenesPilares = {
     fuego: 'https://i.postimg.cc/43vWFt43/Pilar-Llama.jpg',
     agua: 'https://i.postimg.cc/9fWwmjpp/Pilar-Agua.jpg',
@@ -15,6 +18,18 @@ function CharacterList({ personajes, onDeleteCharacter, onEditCharacter }) {
   };
 
   const imagenPorDefecto = 'https://static.thenounproject.com/png/6823849-512.png';
+
+  useEffect(() => {
+    axios.get('http://localhost:3001/personajes')
+      .then(res => setPersonajes(res.data))
+      .catch(err => console.error('Error al cargar personajes:', err));
+  }, []);
+
+  const eliminarPersonaje = (id) => {
+    axios.delete(`http://localhost:3001/personajes/${id}`)
+      .then(() => setPersonajes(personajes.filter(p => p.id !== id)))
+      .catch(err => console.error('Error al eliminar personaje:', err));
+  };
 
   return (
     <section
@@ -78,7 +93,7 @@ function CharacterList({ personajes, onDeleteCharacter, onEditCharacter }) {
                 <FaEdit /> Editar
               </button>
               <button
-                onClick={() => onDeleteCharacter(personaje.id)}
+                onClick={() => eliminarPersonaje(personaje.id)}
                 style={{
                   backgroundColor: '#dc3545',
                   color: 'white',

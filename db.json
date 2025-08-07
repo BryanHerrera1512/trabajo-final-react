@@ -1,0 +1,25 @@
+{
+  "personajes": [
+    {
+      "id": "462a",
+      "nombre": "Bryan",
+      "rango": "Tsuchinoto",
+      "edad": "28",
+      "afinidad": "fuego"
+    },
+    {
+      "id": "d7d0",
+      "nombre": "Laura",
+      "rango": "Tsuchinoe",
+      "edad": "28",
+      "afinidad": "amor"
+    },
+    {
+      "id": "48a7",
+      "nombre": "Isabel",
+      "rango": "Kinoto",
+      "edad": "28",
+      "afinidad": "insecto"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 
-function CharacterForm({ onAddCharacter, onUpdateCharacter, modoEdicion, personajeEnEdicion }) {
+function CharacterForm({ fetchCharacters, modoEdicion, personajeEnEdicion, setModoEdicion }) {
   const [nombre, setNombre] = useState('');
   const [rango, setRango] = useState('');
   const [edad, setEdad] = useState('');
@@ -17,33 +18,35 @@ function CharacterForm({ onAddCharacter, onUpdateCharacter, modoEdicion, persona
     }
   }, [modoEdicion, personajeEnEdicion]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!nombre || !rango || !edad || !afinidad) {
       alert('Por favor completa todos los campos.');
       return;
     }
 
-    const personaje = {
-      id: id || Date.now(),
-      nombre,
-      rango,
-      edad,
-      afinidad,
-    };
+    const personaje = { nombre, rango, edad, afinidad };
 
-    if (modoEdicion) {
-      onUpdateCharacter(personaje);
-    } else {
-      onAddCharacter(personaje);
+    try {
+      if (modoEdicion && id) {
+        await axios.put(`http://localhost:3001/personajes/${id}`, personaje);
+        setModoEdicion(false);
+      } else {
+        await axios.post('http://localhost:3001/personajes', personaje);
+      }
+
+      setTimeout(() => {
+        fetchCharacters();
+      }, 300);
+
+      setNombre('');
+      setRango('');
+      setEdad('');
+      setAfinidad('');
+      setId(null);
+    } catch (error) {
+      console.error('Error al guardar personaje:', error);
     }
-
-    // limpiar formulario
-    setNombre('');
-    setRango('');
-    setEdad('');
-    setAfinidad('');
-    setId(null);
   };
 
   return (
@@ -89,13 +92,13 @@ function CharacterForm({ onAddCharacter, onUpdateCharacter, modoEdicion, persona
         <option value="">Selecciona afinidad</option>
         <option value="fuego">🔥 Fuego</option>
         <option value="agua">🌊 Agua</option>
-        <option value="viento">🍃 Viento</option>
+        <option value="viento">🌿 Viento</option>
         <option value="amor">💗 Amor</option>
         <option value="serpiente">🐍 Serpiente</option>
         <option value="sonido">🎵 Sonido</option>
         <option value="piedra">⛰ Piedra</option>
         <option value="niebla">🌫 Niebla</option>
-        <option value="insecto">🦋 Insecto</option>
+        <option value="insecto">🥈 Insecto</option>
       </select>
       <button type="submit" style={buttonStyle}>
         {modoEdicion ? 'Actualizar Personaje' : 'Guardar Personaje'}
